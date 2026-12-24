@@ -3,7 +3,7 @@ import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from './firebase'
 import { useState } from 'react'
 import { useAppDispatch } from './model/hooks'
-import { fetchUserState, reset } from './state/adventSlice'
+import { fetchUserState, reset } from './model/adventSlice'
 import LoginScreen from './views/components/LoginScreen'
 import CalendarGrid from './views/components/CalendarGrid'
 

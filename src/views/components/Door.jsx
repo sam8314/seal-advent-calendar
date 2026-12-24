@@ -1,5 +1,5 @@
 import { Card, Text } from '@mantine/core'
-import { doorStatus } from '../data/slots'
+import { doorStatus } from '../../model/slots'
 
 export default function Door({ slot, today, openedDays, onOpen }) {
   const status = doorStatus(slot.day, today, openedDays)

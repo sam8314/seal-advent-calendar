@@ -1,7 +1,7 @@
 import { Modal, Image, Button, Group } from '@mantine/core'
-import { auth } from '../firebase'
-import { useAppDispatch, useAppSelector } from '../state/hooks'
-import { openDay, toggleStar } from '../state/adventSlice'
+import { auth } from '../../model/auth'
+import { useAppDispatch, useAppSelector } from '../../model/hooks'
+import { openDay, toggleStar } from '../../model/adventSlice'
 
 export default function SealModal({ slot, onClose }) {
   const dispatch = useAppDispatch()

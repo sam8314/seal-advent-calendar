@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { TextInput, PasswordInput, Button, Stack, Title, Alert } from '@mantine/core'
-import { login } from '../auth'
+import { login } from '../../model/auth'
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('')
