@@ -1,25 +1,17 @@
-import { useEffect } from 'react'
-import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from './firebase'
-import { useState } from 'react'
-import { useAppDispatch } from './model/hooks'
-import { fetchUserState, reset } from './model/adventSlice'
-import LoginScreen from './views/components/LoginScreen'
-import CalendarGrid from './views/components/CalendarGrid'
-
 export default function App() {
-  const [user, setUser] = useState(undefined) // undefined = loading, null = logged out
-  const dispatch = useAppDispatch()
+  const { user, loading, login } = useAuth()
+  const { openedDays, starredDays, openDay, toggleStar } = useAdvent()
 
-  useEffect(() => {
-    return onAuthStateChanged(auth, (u) => {
-      setUser(u)
-      if (u) dispatch(fetchUserState(u.uid))
-      else dispatch(reset())
-    })
-  }, [dispatch])
-
-  if (user === undefined) return null
-  if (!user) return <LoginScreen />
-  return <CalendarGrid />
+  if (loading) return null
+  if (!user) return <LoginScreen onLogin={login} />
+  return (
+    <Container py="xl">
+      <CalendarGrid
+        openedDays={openedDays}
+        starredDays={starredDays}
+        onOpenDay={openDay}
+        onToggleStar={toggleStar}
+      />
+    </Container>
+  )
 }

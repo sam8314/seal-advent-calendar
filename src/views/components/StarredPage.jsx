@@ -1,5 +1,5 @@
 import { SimpleGrid, Image, Card, Text, Container, Title } from '@mantine/core'
-import { SLOTS } from '../../model/slots'
+import { SLOTS } from "../../assets/slots"
 import { useAppSelector } from '../../model/hooks'
 
 export default function StarredPage() {

@@ -1,6 +1,6 @@
 import { SimpleGrid, Title, Container, Tabs } from '@mantine/core'
 import { useState } from 'react'
-import { SLOTS } from '../../model/slots'
+import { SLOTS } from '../../assets/slots'
 import { useAppSelector } from '../../model/hooks'
 import Door from './Door'
 import SealModal from './SealModal'

@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore'
-import { db } from '../firebase'
+import { db } from '../model/firebase'
 
 export const fetchUserState = createAsyncThunk('advent/fetch', async (uid) => {
   const ref = doc(db, 'users', uid)

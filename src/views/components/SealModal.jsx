@@ -1,5 +1,5 @@
 import { Modal, Image, Button, Group } from '@mantine/core'
-import { auth } from "../../firebase"
+import { auth } from "../../model/auth"
 import { useAppDispatch, useAppSelector } from '../../model/hooks'
 import { openDay, toggleStar } from '../../model/adventSlice'
 
