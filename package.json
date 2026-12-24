@@ -14,7 +14,7 @@
     "@mantine/hooks": "^9.8.3",
     "@reduxjs/toolkit": "^2.16.0",
     "@tabler/icons-react": "^3.55.0",
-    "firebase": "^13.4.0",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.3.1",
