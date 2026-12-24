@@ -1,13 +1,16 @@
 import { SimpleGrid, Title, Container, Tabs } from '@mantine/core'
 import { useState } from 'react'
 import { SLOTS } from '../../assets/slots'
-import { useAppSelector } from '../../model/hooks'
 import Door from './Door'
 import SealModal from './SealModal'
 import StarredPage from './StarredPage'
 
-export default function CalendarGrid() {
-  const openedDays = useAppSelector((s) => s.advent.openedDays)
+export default function CalendarGrid({
+  openedDays,
+  starredDays,
+  onOpenDay,
+  onToggleStar,
+}) {
   const [active, setActive] = useState(null)
   const today = new Date().getDate()
 
@@ -29,10 +32,19 @@ export default function CalendarGrid() {
         </Tabs.Panel>
 
         <Tabs.Panel value="starred">
-          <StarredPage />
+          <StarredPage starredDays={starredDays} />
         </Tabs.Panel>
       </Tabs>
-      {active && <SealModal slot={active} onClose={() => setActive(null)} />}
+      {active && (
+        <SealModal
+          slot={active}
+          openedDays={openedDays}
+          starredDays={starredDays}
+          onOpenDay={onOpenDay}
+          onToggleStar={onToggleStar}
+          onClose={() => setActive(null)}
+        />
+      )}
     </Container>
   )
 }

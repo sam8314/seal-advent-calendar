@@ -1,9 +1,7 @@
 import { SimpleGrid, Image, Card, Text, Container, Title } from '@mantine/core'
-import { SLOTS } from "../../assets/slots"
-import { useAppSelector } from '../../model/hooks'
+import { SLOTS } from '../../assets/slots'
 
-export default function StarredPage() {
-  const starredDays = useAppSelector((s) => s.advent.starredDays)
+export default function StarredPage({ starredDays }) {
   const items = SLOTS.filter((s) => starredDays.includes(s.day))
 
   return (
