@@ -1,20 +1,26 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore'
-import { db } from '../model/firebase'
+import { db } from './firebase'
+import { localDateStr } from '../assets/slots'
 
 export const fetchUserState = createAsyncThunk('advent/fetch', async (uid) => {
   const ref = doc(db, 'users', uid)
   const snap = await getDoc(ref)
   if (!snap.exists()) {
-    await setDoc(ref, { openedDays: [], starredDays: [] })
-    return { openedDays: [], starredDays: [] }
+    const empty = { openedDays: [], starredDays: [], openedOn: {} }
+    await setDoc(ref, empty)
+    return empty
   }
   return snap.data()
 })
 
 export const openDay = createAsyncThunk('advent/openDay', async ({ uid, day }) => {
-  await updateDoc(doc(db, 'users', uid), { openedDays: arrayUnion(day) })
-  return day
+  const today = localDateStr()
+  await updateDoc(doc(db, 'users', uid), {
+    openedDays: arrayUnion(day),
+    [`openedOn.${day}`]: today,
+  })
+  return { day, today }
 })
 
 export const toggleStar = createAsyncThunk('advent/toggleStar', async ({ uid, day, starred }) => {
@@ -24,11 +30,19 @@ export const toggleStar = createAsyncThunk('advent/toggleStar', async ({ uid, da
   return { day, starred: !starred }
 })
 
+const initialState = {
+  openedDays: [],
+  starredDays: [],
+  openedOn: {},
+  status: 'idle',
+  error: null,
+}
+
 const slice = createSlice({
   name: 'advent',
-  initialState: { openedDays: [], starredDays: [], status: 'idle', error: null },
+  initialState,
   reducers: {
-    reset: () => ({ openedDays: [], starredDays: [], status: 'idle', error: null }),
+    reset: () => initialState,
   },
   extraReducers: (builder) => {
     builder
@@ -37,13 +51,24 @@ const slice = createSlice({
         s.status = 'succeeded'
         s.openedDays = a.payload.openedDays ?? []
         s.starredDays = a.payload.starredDays ?? []
+        s.openedOn = a.payload.openedOn ?? {}
       })
-      .addCase(fetchUserState.rejected, (s, a) => { s.status = 'failed'; s.error = a.error.message })
-      .addCase(openDay.fulfilled, (s, a) => { s.openedDays.push(a.payload) })
+      .addCase(fetchUserState.rejected, (s, a) => {
+        s.status = 'failed'
+        s.error = a.error.message
+      })
+      .addCase(openDay.fulfilled, (s, a) => {
+        const { day, today } = a.payload
+        if (!s.openedDays.includes(day)) s.openedDays.push(day)
+        s.openedOn[day] = today
+      })
       .addCase(toggleStar.fulfilled, (s, a) => {
         const { day, starred } = a.payload
-        if (starred) s.starredDays.push(day)
-        else s.starredDays = s.starredDays.filter((d) => d !== day)
+        if (starred) {
+          if (!s.starredDays.includes(day)) s.starredDays.push(day)
+        } else {
+          s.starredDays = s.starredDays.filter((d) => d !== day)
+        }
       })
   },
 })

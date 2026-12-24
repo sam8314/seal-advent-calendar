@@ -10,6 +10,7 @@ export default function CalendarGrid({
   starredDays,
   onOpenDay,
   onToggleStar,
+  openedOn,
 }) {
   const [active, setActive] = useState(null)
   const today = new Date().getDate()
@@ -25,9 +26,16 @@ export default function CalendarGrid({
         <Tabs.Panel value="calendar">
           <Title order={2} mb="md">December</Title>
           <SimpleGrid cols={{ base: 3, sm: 4, md: 6 }}>
-            {SLOTS.map((slot) => (
-              <Door key={slot.day} slot={slot} today={today} openedDays={openedDays} onOpen={setActive} />
-            ))}
+              {SLOTS.map((slot) => (
+                                  <Door
+                                    key={slot.day}
+                                    slot={slot}
+                                    today={today}
+                                    openedDays={openedDays}
+                                    openedOn={openedOn}
+                                    onOpen={setActive}
+                                  />
+              ))}
           </SimpleGrid>
         </Tabs.Panel>
 

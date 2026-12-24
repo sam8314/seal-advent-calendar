@@ -16,14 +16,18 @@ export default function SealModal({
       <Image src={slot.image} alt={`Seal ${slot.day}`} radius="md" />
       <Group mt="md" justify="space-between">
         {!isOpened && <Button onClick={() => onOpenDay(slot.day)}>Mark as opened</Button>}
-        {isOpened && (
-          <Button
-            variant={isStarred ? 'filled' : 'outline'}
-            onClick={() => onToggleStar(slot.day)}
-          >
-            {isStarred ? '★ Starred' : '☆ Star'}
-          </Button>
-        )}
+        {!isOpened && (
+            <Button
+              onClick={() => {
+                const todayStr = new Date().toISOString().slice(0, 10)
+                const alreadyOpenedToday = Object.values(openedOn ?? {}).includes(todayStr)
+                if (alreadyOpenedToday) return
+                onOpenDay(slot.day)
+              }}
+            >
+              Mark as opened
+            </Button>
+          )}
         <Button variant="subtle" onClick={onClose}>Close</Button>
       </Group>
     </Modal>

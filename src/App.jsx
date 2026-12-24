@@ -6,7 +6,7 @@ import CalendarGrid from './views/components/CalendarGrid'
 
 export default function App() {
   const { user, loading, login } = useAuth()
-  const { openedDays, starredDays, openDay, toggleStar } = useAdvent()
+  const { openedDays, starredDays, openedOn, openDay, toggleStar } = useAdvent()
 
   if (loading) return null
   if (!user) return <LoginScreen onLogin={login} />
@@ -15,6 +15,7 @@ export default function App() {
       <CalendarGrid
         openedDays={openedDays}
         starredDays={starredDays}
+        openedOn={openedOn}
         onOpenDay={openDay}
         onToggleStar={toggleStar}
       />

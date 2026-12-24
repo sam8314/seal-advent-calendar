@@ -8,10 +8,12 @@ export function useAdvent() {
   const starredDays = useAppSelector((s) => s.advent.starredDays)
   const status = useAppSelector((s) => s.advent.status)
   const uid = auth.currentUser?.uid
+  const openedOn = useAppSelector((s) => s.advent.openedOn)
 
   return {
     openedDays,
     starredDays,
+    openedOn,
     status,
     openDay: (day) => dispatch(openDayThunk({ uid, day })),
     toggleStar: (day) =>

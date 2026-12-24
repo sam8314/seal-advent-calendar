@@ -4,8 +4,20 @@ export const SLOTS = Array.from({ length: 24 }, (_, i) => {
   return { day, image: `/assets/seals/seal-${n}.jpg` }
 })
 
-export function doorStatus(day, today, openedDays) {
+export function localDateStr(d = new Date()) {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+export function doorStatus(day, today, openedDays, openedOn) {
   if (openedDays.includes(day)) return 'opened'
   if (day > today) return 'locked'
-  return 'openable'
+
+  const todayStr = localDateStr()
+  const openedToday = Object.values(openedOn ?? {}).includes(todayStr)
+  if (openedToday) return 'blocked'
+
+  return 'openable'   // day <= today, not yet opened, and nothing opened today
 }
