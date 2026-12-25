@@ -1,7 +1,7 @@
 import { Modal, Image, Button, Group, Text, Anchor, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { SOURCES } from '../../assets/sources'
-import { displayName } from '../../assets/slots'
+import { displayName, localDateStr } from '../../assets/slots'
 
 export default function SealModal({
   slot,
@@ -17,6 +17,17 @@ export default function SealModal({
   const isOpened = openedDays.includes(slot.day)
   const isStarred = starredDays.includes(slot.day)
 
+  // Auto-open on first view: only if the slot isn't opened yet
+  // and nothing has been opened today (matches the one-per-day rule).
+  useEffect(() => {
+    if (isOpened) return
+    const todayStr = localDateStr()
+    const alreadyOpenedToday = Object.values(openedOn ?? {}).includes(todayStr)
+    if (alreadyOpenedToday) return
+    onOpenDay(slot.day)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slot.day])
+
   const [nameInput, setNameInput] = useState(names?.[slot.day] ?? '')
   useEffect(() => {
     setNameInput(names?.[slot.day] ?? '')
@@ -26,7 +37,7 @@ export default function SealModal({
   const currentName = displayName(slot.day, names, openedOn)
 
   const commitName = () => {
-    const next = nameInput.trim()
+    const next = nameInput.trim().slice(0, 40)
     if (next !== (names?.[slot.day] ?? '')) onSetName(slot.day, next)
   }
 
@@ -49,12 +60,12 @@ export default function SealModal({
           onChange={(e) => setNameInput(e.target.value)}
           onBlur={commitName}
           onKeyDown={(e) => { if (e.key === 'Enter') commitName() }}
+          maxLength={40}
           mt="md"
         />
       )}
 
       <Group mt="md" justify="space-between">
-        {!isOpened && <Button onClick={() => onOpenDay(slot.day)}>Mark as opened</Button>}
         {isOpened && (
           <Button
             variant={isStarred ? 'filled' : 'outline'}
