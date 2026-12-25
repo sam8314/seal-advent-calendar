@@ -1,4 +1,4 @@
-import { Container, Group, Button, Text } from '@mantine/core'
+import { Container, Group, Button, Text, Paper } from '@mantine/core'
 import { useAuth } from './presenters/useAuth'
 import { useAdvent } from './presenters/useAdvent'
 import LoginScreen from './views/pages/LoginScreen'
@@ -14,12 +14,22 @@ export default function App() {
   if (!user) return <LoginScreen onLogin={login} onSignup={signup} />
 
   return (
-    <Container py="xl">
-      <Group justify="space-between" mb="lg">
-        <Text fw={700} size="lg">Seal Advent Calendar</Text>
-        <Button variant="subtle" onClick={logout}>Sign out</Button>
-      </Group>
+    <>
+    <Paper
+          radius="md"
+          p="sm"
+          mb="md"
+          style={{ backgroundColor: 'var(--mantine-color-sealRed-0)' }}
+        >
+      <Container>
+          <Group justify="space-between" mb="lg">
+            <Text fw={700} size="lg">Seal Advent Calendar</Text>
+            <Button variant="subtle" onClick={logout}>Sign out</Button>
+          </Group>
+        </Container>
+      </Paper>
 
+    <Container >
       <Routes>
         <Route
           path="/"
@@ -39,5 +49,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Container>
+    </>
   )
 }
