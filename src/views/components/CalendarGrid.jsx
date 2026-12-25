@@ -14,7 +14,6 @@ export default function CalendarGrid({
 
   return (
     <Container py="xl">
-      <Title order={2} mb="md">December</Title>
       <SimpleGrid cols={{ base: 3, sm: 4, md: 6 }}>
         {SLOTS.map((slot) => {
           const resolved = { ...slot, image: imageForDay(slot.day, sealOrder) }
