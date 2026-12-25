@@ -65,7 +65,10 @@ export default function App() {
               />
             }
           />
-          <Route path="/share/:day" element={<SharePage />} />
+          <Route
+            path="/share/:day"
+            element={<SharePage names={names} openedOn={openedOn} />}
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Container>

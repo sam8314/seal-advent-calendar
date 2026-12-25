@@ -43,6 +43,11 @@ export default function SealModal({
     if (next !== (names?.[slot.day] ?? '')) onSetName(slot.day, next)
   }
 
+  const goShare = () => {
+    onClose()
+    navigate(`/share/${slot.day}`)
+  }
+
   return (
     <>
       <Modal opened onClose={onClose} title={currentName} size="md">
@@ -78,7 +83,7 @@ export default function SealModal({
             </Button>
           )}
           {isOpened && (
-            <Button variant="light" onClick={() => navigate(`/share/${slot.day}`)}>Share</Button>
+            <Button variant="light" onClick={goShare}>Share</Button>
           )}
           <Button variant="subtle" onClick={onClose}>Close</Button>
         </Group>
