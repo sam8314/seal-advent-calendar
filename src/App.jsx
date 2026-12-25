@@ -1,26 +1,32 @@
-import { Container } from '@mantine/core'
+import { Container, Group, Button, Text } from '@mantine/core'
 import { useAuth } from './presenters/useAuth'
 import { useAdvent } from './presenters/useAdvent'
-import LoginScreen from './views/components/LoginScreen'
+import LoginScreen from './views/pages/LoginScreen'
 import CalendarGrid from './views/components/CalendarGrid'
 
 export default function App() {
-  const { user, loading, login } = useAuth()
+  const { user, loading, login, signup, logout } = useAuth()
   const { openedDays, starredDays, openedOn, names, openDay, toggleStar, setName } = useAdvent()
 
   if (loading) return null
-  if (!user) return <LoginScreen onLogin={login} />
+  if (!user) return <LoginScreen onLogin={login} onSignup={signup} />
+
   return (
     <Container py="xl">
-    <CalendarGrid
-      openedDays={openedDays}
-      starredDays={starredDays}
-      openedOn={openedOn}
-      names={names}
-      onOpenDay={openDay}
-      onToggleStar={toggleStar}
-      onSetName={setName}
-    />
+      <Group justify="space-between" mb="lg">
+        <Text fw={700} size="lg">Seal Advent Calendar</Text>
+        <Button variant="subtle" onClick={logout}>Sign out</Button>
+      </Group>
+
+      <CalendarGrid
+        openedDays={openedDays}
+        starredDays={starredDays}
+        openedOn={openedOn}
+        names={names}
+        onOpenDay={openDay}
+        onToggleStar={toggleStar}
+        onSetName={setName}
+      />
     </Container>
   )
 }
