@@ -1,6 +1,7 @@
 import { SimpleGrid, Title, Container } from '@mantine/core'
 import { SLOTS, imageForDay } from '../../assets/slots'
 import Door from './Door'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function CalendarGrid({
   openedDays,
@@ -11,6 +12,7 @@ export default function CalendarGrid({
   onOpenSlot,
 }) {
   const today = new Date().getDate()
+  const { t } = useT()
 
   return (
     <Container py="xl">

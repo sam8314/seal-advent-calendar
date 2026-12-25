@@ -1,14 +1,16 @@
 import { SimpleGrid, Image, Card, Text, Container, Title } from '@mantine/core'
 import { SLOTS, displayName, imageForDay } from '../../assets/slots'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function StarredPage({ starredDays, names, openedOn, sealOrder, onOpenSlot }) {
   const items = SLOTS.filter((s) => starredDays.includes(s.day))
+  const { t } = useT()
 
   return (
     <Container py="xl">
-      <Title order={2} mb="md">Starred seals</Title>
+      <Title order={2} mb="md">{t('starredSeals')}</Title>
       {items.length === 0 ? (
-        <Text c="dimmed">No starred seals yet.</Text>
+        <Text c="dimmed">{t('noStarred')}</Text>
       ) : (
         <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }}>
           {items.map((s) => {
@@ -24,7 +26,7 @@ export default function StarredPage({ starredDays, names, openedOn, sealOrder, o
               >
                 <Image src={img} alt={`Seal ${s.day}`} radius="md" />
                 <Text ta="center" mt="xs" fw={500}>
-                  {displayName(s.day, names, openedOn)}
+                  {displayName(s.day, names, openedOn, t)}
                 </Text>
               </Card>
             )

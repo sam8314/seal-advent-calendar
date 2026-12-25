@@ -1,16 +1,18 @@
 import { Card, Text, Image, Box } from '@mantine/core'
 import { doorStatus, displayName } from '../../assets/slots'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function Door({ slot, today, openedDays, openedOn, names, starredDays, onOpen }) {
   const status = doorStatus(slot.day, today, openedDays, openedOn)
   const disabled = status === 'locked' || status === 'blocked'
   const isStarred = starredDays?.includes(slot.day)
+  const { t } = useT()
 
   const label =
-    status === 'opened' ? displayName(slot.day, names, openedOn) :
-    status === 'locked' ? 'Locked' :
-    status === 'blocked' ? 'Come back tomorrow' :
-    'Open me'
+    status === 'opened' ? displayName(slot.day, names, openedOn, t) :
+    status === 'locked' ? t('locked') :
+    status === 'blocked' ? t('blocked') :
+    t('openMe')
 
   return (
     <Card

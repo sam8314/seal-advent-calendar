@@ -3,18 +3,20 @@ import { Container, Button, Group, Stack, Title, Text } from '@mantine/core'
 import { useNavigate, useParams } from 'react-router-dom'
 import { SLOTS, imageForDay } from '../../assets/slots'
 import ImageCropper from '../components/ImageCropper'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function SharePage({ names, sealOrder }) {
   const { day } = useParams()
   const navigate = useNavigate()
   const slot = SLOTS.find((s) => s.day === Number(day))
-  const [cropped, setCropped] = useState(null)   // { blob, mode, width, height }
+  const [cropped, setCropped] = useState(null)
+  const { t } = useT()
 
   if (!slot) {
     return (
       <Container py="xl">
-        <Title order={2}>Seal not found</Title>
-        <Button mt="md" onClick={() => navigate('/')}>Back to calendar</Button>
+        <Title order={2}>{t('sealNotFound')}</Title>
+        <Button mt="md" onClick={() => navigate('/')}>{t('backToCalendar')}</Button>
       </Container>
     )
   }
@@ -39,19 +41,16 @@ export default function SharePage({ names, sealOrder }) {
   const shareWhatsApp = async () => {
     const pageUrl = window.location.href
     const text = customName
-      ? `Check out "${customName}" from my advent calendar: ${pageUrl}`
-      : `Check out this seal from my advent calendar: ${pageUrl}`
+      ? t('whatsappNamed', { name: customName, url: pageUrl })
+      : t('whatsappPlain', { url: pageUrl })
 
-    // Try the Web Share API with a file first (mobile)
     if (cropped && navigator.canShare) {
       const file = new File([cropped.blob], `${baseName}.jpg`, { type: 'image/jpeg' })
       if (navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], text, url: pageUrl })
           return
-        } catch {
-          // user cancelled or not supported — fall through to wa.me
-        }
+        } catch { /* fall through */ }
       }
     }
 
@@ -64,30 +63,31 @@ export default function SharePage({ names, sealOrder }) {
 
   return (
     <Container py="xl" size="sm">
-        <Title order={2}>
-          {customName ? `Share ${customName}` : `Share your seal from day ${slot.day}`}
-        </Title>
+      <Title order={2}>
+        {customName
+          ? t('shareNamed', { name: customName })
+          : t('shareDay', { day: slot.day })}
+      </Title>
       <Stack align="center">
-
         <ImageCropper src={resolvedImage} onReady={setCropped} />
 
         <Text size="xs" c="dimmed">
-          {cropped ? `${cropped.width}×${cropped.height} · ${cropped.mode}` : 'Loading…'}
+          {cropped ? `${cropped.width}×${cropped.height} · ${cropped.mode}` : t('loading')}
         </Text>
 
         <Group justify="center" mt="md">
-          <Button onClick={download} disabled={!cropped}>Download image</Button>
+          <Button onClick={download} disabled={!cropped}>{t('downloadImage')}</Button>
           <Button
             variant="outline"
             onClick={shareWhatsApp}
             disabled={!cropped}
             style={{ backgroundColor: '#25D366', color: 'white', borderColor: '#25D366' }}
           >
-            Share on WhatsApp
+            {t('shareWhatsApp')}
           </Button>
         </Group>
         <Group justify="center" mt="sm">
-          <Button variant="subtle" onClick={() => navigate('/')}>Back to calendar</Button>
+          <Button variant="subtle" onClick={() => navigate('/')}>{t('backToCalendar')}</Button>
         </Group>
       </Stack>
     </Container>

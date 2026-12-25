@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { TextInput, PasswordInput, Button, Stack, Title, Alert, Anchor } from '@mantine/core'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function LoginScreen({ onLogin, onSignup }) {
   const [mode, setMode] = useState('login') // 'login' | 'signup'
@@ -7,6 +8,7 @@ export default function LoginScreen({ onLogin, onSignup }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  const { t } = useT()
 
   const submit = async (e) => {
     e.preventDefault()
@@ -16,7 +18,7 @@ export default function LoginScreen({ onLogin, onSignup }) {
       if (mode === 'login') await onLogin(username, password)
       else await onSignup(username, password)
     } catch (err) {
-      setError(friendlyError(err, mode))
+      setError(friendlyError(err, mode, t))
     } finally {
       setBusy(false)
     }
@@ -25,17 +27,17 @@ export default function LoginScreen({ onLogin, onSignup }) {
   return (
     <form onSubmit={submit} style={{ maxWidth: 360, margin: '80px auto' }}>
       <Stack>
-        <Title order={2}>{mode === 'login' ? 'Log in' : 'Create account'}</Title>
+        <Title order={2}>{mode === 'login' ? t('login') : t('signup')}</Title>
         <TextInput
-          label="Username"
-          placeholder="lowercase, 3–20 chars"
+          label={t('username')}
+          placeholder={t('usernamePlaceholder')}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required
           autoComplete="username"
         />
         <PasswordInput
-          label="Password"
+          label={t('password')}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
@@ -43,7 +45,7 @@ export default function LoginScreen({ onLogin, onSignup }) {
         />
         {error && <Alert color="red">{error}</Alert>}
         <Button type="submit" loading={busy}>
-          {mode === 'login' ? 'Log in' : 'Sign up'}
+          {mode === 'login' ? t('login') : t('signup')}
         </Button>
         <Anchor
           component="button"
@@ -51,19 +53,19 @@ export default function LoginScreen({ onLogin, onSignup }) {
           size="sm"
           onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setError(null) }}
         >
-          {mode === 'login' ? 'No account? Create one' : 'Already have an account? Log in'}
+          {mode === 'login' ? t('noAccount') : t('haveAccount')}
         </Anchor>
       </Stack>
     </form>
   )
 }
 
-function friendlyError(err, mode) {
+function friendlyError(err, mode, t) {
   const code = err?.code ?? ''
-  if (code === 'auth/email-already-in-use') return 'That username is taken.'
+  if (code === 'auth/email-already-in-use') return t('usernameTaken')
   if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-    return mode === 'login' ? 'Wrong username or password.' : 'Could not create account.'
+    return t('wrongCreds')
   }
-  if (code === 'auth/weak-password') return 'Password too weak (min 6 characters).'
-  return err?.message ?? 'Something went wrong.'
+  if (code === 'auth/weak-password') return t('weakPassword')
+  return err?.message ?? t('genericError')
 }

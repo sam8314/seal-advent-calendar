@@ -28,12 +28,6 @@ export function doorStatus(day, today, openedDays, openedOn) {
   return 'openable'
 }
 
-export function displayName(day, names, openedOn) {
-  if (names?.[day]) return names[day]
-  const date = openedOn?.[day]
-  return date ? `Opened ${date}` : `Day ${day}`
-}
-
 // All 24 seal image paths, in canonical order
 export const SEAL_IMAGES = Array.from({ length: 24 }, (_, i) => {
   const n = String(i + 1).padStart(2, '0')
@@ -54,4 +48,11 @@ export function shuffledImages() {
 export function imageForDay(day, sealOrder) {
   if (sealOrder?.[day - 1]) return sealOrder[day - 1]
   return SEAL_IMAGES[day - 1]
+}
+
+export function displayName(day, names, openedOn, t) {
+  if (names?.[day]) return names[day]
+  const date = openedOn?.[day]
+  if (date) return `${t ? t('openedPrefix') : 'Opened'} ${date}`
+  return `${t ? t('day') : 'Day'} ${day}`
 }

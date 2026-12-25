@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Container, Group, Button, Text, Paper, Anchor } from '@mantine/core'
+import { Container, Group, Button, Text, Paper, SegmentedControl } from '@mantine/core'
 import { useAuth } from './presenters/useAuth'
 import { useAdvent } from './presenters/useAdvent'
 import LoginScreen from './views/pages/LoginScreen'
@@ -9,11 +9,13 @@ import SealModal from './views/components/SealModal'
 import { Routes, Route, Navigate, Link } from 'react-router-dom'
 import SharePage from './views/pages/SharePage'
 import { SLOTS } from './assets/slots'
+import { useT } from './i18n/LanguageContext'
 
 export default function App() {
   const { user, loading, login, signup, logout } = useAuth()
   const { openedDays, starredDays, openedOn, names, sealOrder, openDay, toggleStar, setName } = useAdvent()
   const [activeDay, setActiveDay] = useState(null)
+  const { lang, setLang, t } = useT()
 
   if (loading) return null
   if (!user) return <LoginScreen onLogin={login} onSignup={signup} />
@@ -25,14 +27,28 @@ export default function App() {
       <Paper radius="md" p="sm" mb="md" style={{ backgroundColor: 'var(--mantine-color-sealRed-0)' }}>
         <Container>
           <Group justify="space-between">
+            {/* LEFT: title + nav */}
             <Group gap="md">
-              <Text fw={700} size="lg">Seal Advent Calendar</Text>
+              <Text fw={700} size="lg">{t('appTitle')}</Text>
               <Group gap="xs">
-              <Button component={Link} to="/" variant="subtle" size="sm">Calendar</Button>
-              <Button component={Link} to="/starred" variant="subtle" size="sm">Starred</Button>
+                <Button component={Link} to="/" variant="subtle" size="sm">{t('navCalendar')}</Button>
+                <Button component={Link} to="/starred" variant="subtle" size="sm">{t('navStarred')}</Button>
+              </Group>
             </Group>
+
+            {/* RIGHT: language toggle + sign out */}
+            <Group gap="xs">
+              <SegmentedControl
+                value={lang}
+                onChange={setLang}
+                size="xs"
+                data={[
+                  { label: 'EN', value: 'en' },
+                  { label: 'FR', value: 'fr' },
+                ]}
+              />
+              <Button variant="subtle" size="sm" onClick={logout}>{t('signOut')}</Button>
             </Group>
-            <Button variant="subtle" size="sm" onClick={logout}>Sign out</Button>
           </Group>
         </Container>
       </Paper>
@@ -69,7 +85,7 @@ export default function App() {
           />
           <Route
             path="/share/:day"
-            element={<SharePage names={names} openedOn={openedOn} sealOrder={sealOrder}/>}
+            element={<SharePage names={names} openedOn={openedOn} sealOrder={sealOrder} />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

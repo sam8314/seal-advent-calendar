@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { SOURCES } from '../../assets/sources'
 import { displayName, localDateStr, imageForDay } from '../../assets/slots'
 import { useNavigate } from 'react-router-dom'
+import { useT } from '../../i18n/LanguageContext'
 
 export default function SealModal({
   slot,
@@ -21,6 +22,7 @@ export default function SealModal({
   const navigate = useNavigate()
   const resolvedImage = imageForDay(slot.day, sealOrder)
   const source = SOURCES[resolvedImage.split('/').pop()]
+  const { t } = useT()
 
   useEffect(() => {
     if (isOpened) return
@@ -61,7 +63,7 @@ export default function SealModal({
 
       {isOpened && (
         <TextInput
-          label="Name this seal"
+          label={t('nameThisSeal')}
           placeholder={currentName}
           value={nameInput}
           onChange={(e) => setNameInput(e.target.value)}
@@ -78,11 +80,11 @@ export default function SealModal({
             variant={isStarred ? 'filled' : 'outline'}
             onClick={() => onToggleStar(slot.day)}
           >
-            {isStarred ? '★ Starred' : '☆ Star'}
+            {isStarred ? t('starred') : t('star')}
           </Button>
         )}
-        {isOpened && <Button variant="light" onClick={goShare}>Share</Button>}
-        <Button variant="subtle" onClick={onClose}>Close</Button>
+        {isOpened && <Button variant="light" onClick={goShare}>{t('share')}</Button>}
+        <Button variant="subtle" onClick={onClose}>{t('close')}</Button>
       </Group>
     </Modal>
   )
