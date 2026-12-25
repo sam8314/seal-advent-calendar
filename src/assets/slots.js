@@ -33,3 +33,25 @@ export function displayName(day, names, openedOn) {
   const date = openedOn?.[day]
   return date ? `Opened ${date}` : `Day ${day}`
 }
+
+// All 24 seal image paths, in canonical order
+export const SEAL_IMAGES = Array.from({ length: 24 }, (_, i) => {
+  const n = String(i + 1).padStart(2, '0')
+  return `/assets/seals/seal-${n}.jpg`
+})
+
+export function shuffledImages() {
+  const arr = [...SEAL_IMAGES]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
+// Resolve the image for a given day, given the user's saved permutation.
+// Falls back to the canonical image if no permutation exists yet.
+export function imageForDay(day, sealOrder) {
+  if (sealOrder?.[day - 1]) return sealOrder[day - 1]
+  return SEAL_IMAGES[day - 1]
+}

@@ -1,8 +1,7 @@
 import { Modal, Image, Button, Group, Text, Anchor, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { SOURCES } from '../../assets/sources'
-import { displayName, localDateStr } from '../../assets/slots'
-import ShareModal from '../pages/SharePage'
+import { displayName, localDateStr, imageForDay } from '../../assets/slots'
 import { useNavigate } from 'react-router-dom'
 
 export default function SealModal({
@@ -11,6 +10,7 @@ export default function SealModal({
   starredDays,
   openedOn,
   names,
+  sealOrder,
   onOpenDay,
   onToggleStar,
   onSetName,
@@ -18,8 +18,9 @@ export default function SealModal({
 }) {
   const isOpened = openedDays.includes(slot.day)
   const isStarred = starredDays.includes(slot.day)
-  const [sharing, setSharing] = useState(false)
   const navigate = useNavigate()
+  const resolvedImage = imageForDay(slot.day, sealOrder)
+  const source = SOURCES[resolvedImage.split('/').pop()]
 
   useEffect(() => {
     if (isOpened) return
@@ -35,7 +36,6 @@ export default function SealModal({
     setNameInput(names?.[slot.day] ?? '')
   }, [slot.day, names])
 
-  const source = SOURCES[slot.image.split('/').pop()]
   const currentName = displayName(slot.day, names, openedOn)
 
   const commitName = () => {
@@ -49,47 +49,41 @@ export default function SealModal({
   }
 
   return (
-    <>
-      <Modal opened onClose={onClose} title={currentName} size="md">
-        <Image src={slot.image} alt={`Seal ${slot.day}`} radius="md" />
+    <Modal opened onClose={onClose} title={currentName} size="md">
+      <Image src={resolvedImage} alt={`Seal ${slot.day}`} radius="md" />
 
-        {source && (
-          <Text size="xs" c="dimmed" ta="center" mt="xs">
-            {source.subtext}{' '}
-            <Anchor href={source.url} target="_blank" rel="noreferrer" size="xs">Source</Anchor>
-          </Text>
-        )}
+      {source && (
+        <Text size="xs" c="dimmed" ta="center" mt="xs">
+          {source.subtext}{' '}
+          <Anchor href={source.url} target="_blank" rel="noreferrer" size="xs">Source</Anchor>
+        </Text>
+      )}
 
+      {isOpened && (
+        <TextInput
+          label="Name this seal"
+          placeholder={currentName}
+          value={nameInput}
+          onChange={(e) => setNameInput(e.target.value)}
+          onBlur={commitName}
+          onKeyDown={(e) => { if (e.key === 'Enter') commitName() }}
+          maxLength={40}
+          mt="md"
+        />
+      )}
+
+      <Group mt="md" justify="space-between">
         {isOpened && (
-          <TextInput
-            label="Name this seal"
-            placeholder={currentName}
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            onBlur={commitName}
-            onKeyDown={(e) => { if (e.key === 'Enter') commitName() }}
-            maxLength={40}
-            mt="md"
-          />
+          <Button
+            variant={isStarred ? 'filled' : 'outline'}
+            onClick={() => onToggleStar(slot.day)}
+          >
+            {isStarred ? '★ Starred' : '☆ Star'}
+          </Button>
         )}
-
-        <Group mt="md" justify="space-between">
-          {isOpened && (
-            <Button
-              variant={isStarred ? 'filled' : 'outline'}
-              onClick={() => onToggleStar(slot.day)}
-            >
-              {isStarred ? '★ Starred' : '☆ Star'}
-            </Button>
-          )}
-          {isOpened && (
-            <Button variant="light" onClick={goShare}>Share</Button>
-          )}
-          <Button variant="subtle" onClick={onClose}>Close</Button>
-        </Group>
-      </Modal>
-
-      {sharing && <ShareModal slot={slot} onClose={() => setSharing(false)} />}
-    </>
+        {isOpened && <Button variant="light" onClick={goShare}>Share</Button>}
+        <Button variant="subtle" onClick={onClose}>Close</Button>
+      </Group>
+    </Modal>
   )
 }

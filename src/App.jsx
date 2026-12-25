@@ -12,7 +12,7 @@ import { SLOTS } from './assets/slots'
 
 export default function App() {
   const { user, loading, login, signup, logout } = useAuth()
-  const { openedDays, starredDays, openedOn, names, openDay, toggleStar, setName } = useAdvent()
+  const { openedDays, starredDays, openedOn, names, sealOrder, openDay, toggleStar, setName } = useAdvent()
   const [activeDay, setActiveDay] = useState(null)
 
   if (loading) return null
@@ -51,6 +51,7 @@ export default function App() {
                 onToggleStar={toggleStar}
                 onSetName={setName}
                 onOpenSlot={(slot) => setActiveDay(slot.day)}
+                sealOrder={sealOrder}
               />
             }
           />
@@ -61,13 +62,14 @@ export default function App() {
                 starredDays={starredDays}
                 names={names}
                 openedOn={openedOn}
+                sealOrder={sealOrder}
                 onOpenSlot={(slot) => setActiveDay(slot.day)}
               />
             }
           />
           <Route
             path="/share/:day"
-            element={<SharePage names={names} openedOn={openedOn} />}
+            element={<SharePage names={names} openedOn={openedOn} sealOrder={sealOrder}/>}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -84,6 +86,7 @@ export default function App() {
           onToggleStar={toggleStar}
           onSetName={setName}
           onClose={() => setActiveDay(null)}
+          sealOrder={sealOrder}
         />
       )}
     </>

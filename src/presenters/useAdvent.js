@@ -10,6 +10,7 @@ export function useAdvent() {
   const uid = auth.currentUser?.uid
   const openedOn = useAppSelector((s) => s.advent.openedOn)
   const names = useAppSelector((s) => s.advent.names)
+  const sealOrder = useAppSelector((s) => s.advent.sealOrder)
 
   return {
     openedDays,
@@ -17,7 +18,8 @@ export function useAdvent() {
     openedOn,
     names,
     status,
-    openDay: (day) => dispatch(openDayThunk({ uid, day })),
+    sealOrder,
+    openDay: (day) => dispatch(openDayThunk({ uid, day, sealOrder })),
     toggleStar: (day) =>
       dispatch(toggleStarThunk({ uid, day, starred: starredDays.includes(day) })),
       setName: (day, name) => dispatch(setNameThunk({ uid, day, name })),
