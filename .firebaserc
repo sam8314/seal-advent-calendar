@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "seal-advent-cal"
+  },
+  "targets": {
+    "seal-advent-cal": {
+      "hosting": {
+        "default": [
+          "calendar-2e867"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
