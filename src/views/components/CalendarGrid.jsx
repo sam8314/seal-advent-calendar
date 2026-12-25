@@ -24,6 +24,7 @@ export default function CalendarGrid({
             openedOn={openedOn}
             names={names}
             onOpen={onOpenSlot}
+            starredDays={starredDays}
           />
         ))}
       </SimpleGrid>
