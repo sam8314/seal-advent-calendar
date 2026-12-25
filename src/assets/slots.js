@@ -21,3 +21,9 @@ export function doorStatus(day, today, openedDays, openedOn) {
 
   return 'openable'   // day <= today, not yet opened, and nothing opened today
 }
+
+export function displayName(day, names, openedOn) {
+  if (names?.[day]) return names[day]
+  const date = openedOn?.[day]
+  return date ? `Opened ${date}` : `Day ${day}`
+}

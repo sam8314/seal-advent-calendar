@@ -1,12 +1,12 @@
-import { Card, Text } from '@mantine/core'
-import { doorStatus } from '../../assets/slots'
+import { Card, Text, Image } from '@mantine/core'
+import { doorStatus, displayName } from '../../assets/slots'
 
-export default function Door({ slot, today, openedDays, openedOn, onOpen }) {
+export default function Door({ slot, today, openedDays, openedOn, names, onOpen }) {
   const status = doorStatus(slot.day, today, openedDays, openedOn)
   const disabled = status === 'locked' || status === 'blocked'
 
   const label =
-    status === 'opened' ? 'Opened' :
+    status === 'opened' ? displayName(slot.day, names, openedOn) :
     status === 'locked' ? 'Locked' :
     status === 'blocked' ? 'Come back tomorrow' :
     'Open me'
@@ -23,8 +23,19 @@ export default function Door({ slot, today, openedDays, openedOn, onOpen }) {
       }}
       onClick={() => !disabled && onOpen(slot)}
     >
-      <Text fw={700} size="xl">{slot.day}</Text>
-      <Text size="xs" c="dimmed">{label}</Text>
+      {status === 'opened' ? (
+        <>
+          <Image src={slot.image} alt={`Seal ${slot.day}`} radius="sm" />
+          <Text size="xs" mt="xs" fw={500} lineClamp={2}>
+            {label}
+          </Text>
+        </>
+      ) : (
+        <>
+          <Text fw={700} size="xl">{slot.day}</Text>
+          <Text size="xs" c="dimmed">{label}</Text>
+        </>
+      )}
     </Card>
   )
 }

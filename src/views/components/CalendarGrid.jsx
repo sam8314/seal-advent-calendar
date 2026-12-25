@@ -11,6 +11,8 @@ export default function CalendarGrid({
   onOpenDay,
   onToggleStar,
   openedOn,
+  onSetName,
+  names,
 }) {
   const [active, setActive] = useState(null)
   const today = new Date().getDate()
@@ -34,13 +36,14 @@ export default function CalendarGrid({
                                     openedDays={openedDays}
                                     openedOn={openedOn}
                                     onOpen={setActive}
+                                    names={names}
                                   />
               ))}
           </SimpleGrid>
         </Tabs.Panel>
 
         <Tabs.Panel value="starred">
-          <StarredPage starredDays={starredDays} />
+          <StarredPage starredDays={starredDays} names={names} openedOn={openedOn} />
         </Tabs.Panel>
       </Tabs>
       {active && (
@@ -51,6 +54,9 @@ export default function CalendarGrid({
           onOpenDay={onOpenDay}
           onToggleStar={onToggleStar}
           onClose={() => setActive(null)}
+          names={names}
+          onSetName={onSetName}
+          openedOn={openedOn}
         />
       )}
     </Container>

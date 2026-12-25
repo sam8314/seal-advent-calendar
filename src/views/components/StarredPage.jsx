@@ -1,7 +1,7 @@
 import { SimpleGrid, Image, Card, Text, Container, Title } from '@mantine/core'
-import { SLOTS } from '../../assets/slots'
+import { SLOTS, displayName } from '../../assets/slots'
 
-export default function StarredPage({ starredDays }) {
+export default function StarredPage({ starredDays, names, openedOn }) {
   const items = SLOTS.filter((s) => starredDays.includes(s.day))
 
   return (
@@ -14,7 +14,9 @@ export default function StarredPage({ starredDays }) {
           {items.map((s) => (
             <Card key={s.day} withBorder>
               <Image src={s.image} alt={`Seal ${s.day}`} radius="md" />
-              <Text ta="center" mt="xs" fw={500}>Day {s.day}</Text>
+              <Text ta="center" mt="xs" fw={500}>
+                {displayName(s.day, names, openedOn)}
+              </Text>
             </Card>
           ))}
         </SimpleGrid>

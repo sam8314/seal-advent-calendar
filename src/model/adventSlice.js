@@ -7,7 +7,7 @@ export const fetchUserState = createAsyncThunk('advent/fetch', async (uid) => {
   const ref = doc(db, 'users', uid)
   const snap = await getDoc(ref)
   if (!snap.exists()) {
-    const empty = { openedDays: [], starredDays: [], openedOn: {} }
+    const empty = { openedDays: [], starredDays: [], openedOn: {}, names: {} }
     await setDoc(ref, empty)
     return empty
   }
@@ -30,10 +30,17 @@ export const toggleStar = createAsyncThunk('advent/toggleStar', async ({ uid, da
   return { day, starred: !starred }
 })
 
+export const setName = createAsyncThunk('advent/setName', async ({ uid, day, name }) => {
+  const trimmed = name.trim().slice(0, 40)
+  await updateDoc(doc(db, 'users', uid), { [`names.${day}`]: trimmed })
+  return { day, name: trimmed }
+})
+
 const initialState = {
   openedDays: [],
   starredDays: [],
   openedOn: {},
+  names: {},
   status: 'idle',
   error: null,
 }
@@ -52,6 +59,7 @@ const slice = createSlice({
         s.openedDays = a.payload.openedDays ?? []
         s.starredDays = a.payload.starredDays ?? []
         s.openedOn = a.payload.openedOn ?? {}
+        s.names = a.payload.names ?? {}
       })
       .addCase(fetchUserState.rejected, (s, a) => {
         s.status = 'failed'
@@ -69,6 +77,11 @@ const slice = createSlice({
         } else {
           s.starredDays = s.starredDays.filter((d) => d !== day)
         }
+      })
+      .addCase(setName.fulfilled, (s, a) => {
+        const { day, name } = a.payload
+        if (name) s.names[day] = name
+        else delete s.names[day]
       })
   },
 })
