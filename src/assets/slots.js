@@ -19,7 +19,13 @@ export function doorStatus(day, today, openedDays, openedOn) {
   const openedToday = Object.values(openedOn ?? {}).includes(todayStr)
   if (openedToday) return 'blocked'
 
-  return 'openable'   // day <= today, not yet opened, and nothing opened today
+  // First-time onboarding: if nothing has ever been opened,
+  // only day 1 is reachable (regardless of today's date).
+  if (openedDays.length === 0) {
+    return day === 1 ? 'openable' : 'locked'
+  }
+
+  return 'openable'
 }
 
 export function displayName(day, names, openedOn) {

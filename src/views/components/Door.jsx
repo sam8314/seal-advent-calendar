@@ -8,7 +8,7 @@ export default function Door({ slot, today, openedDays, openedOn, names, onOpen 
   const label =
     status === 'opened' ? displayName(slot.day, names, openedOn) :
     status === 'locked' ? 'Locked' :
-    status === 'blocked' ? 'Come back tomorrow' :
+    status === 'blocked' ? 'Come back another day' :
     'Open me'
 
   return (
