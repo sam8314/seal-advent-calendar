@@ -1,11 +1,14 @@
-import { Container, Image, Button, Group, Stack, Title, Text } from '@mantine/core'
+import { useState } from 'react'
+import { Container, Button, Group, Stack, Title, Text } from '@mantine/core'
 import { useNavigate, useParams } from 'react-router-dom'
 import { SLOTS, imageForDay } from '../../assets/slots'
+import ImageCropper from '../components/ImageCropper'
 
 export default function SharePage({ names, sealOrder }) {
   const { day } = useParams()
   const navigate = useNavigate()
   const slot = SLOTS.find((s) => s.day === Number(day))
+  const [cropped, setCropped] = useState(null)   // { blob, mode, width, height }
 
   if (!slot) {
     return (
@@ -17,27 +20,41 @@ export default function SharePage({ names, sealOrder }) {
   }
 
   const resolvedImage = imageForDay(slot.day, sealOrder)
-  const filename = resolvedImage.split('/').pop()
   const customName = names?.[slot.day]
+  const baseName = resolvedImage.split('/').pop().replace(/\.[^.]+$/, '')
 
-  const download = async () => {
-    const res = await fetch(resolvedImage)
-    const blob = await res.blob()
-    const url = URL.createObjectURL(blob)
+  const download = () => {
+    if (!cropped) return
+    const url = URL.createObjectURL(cropped.blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = filename
+    const suffix = cropped.mode === 'none' ? '' : `-${cropped.mode}`
+    a.download = `${baseName}${suffix}.jpg`
     document.body.appendChild(a)
     a.click()
     a.remove()
     URL.revokeObjectURL(url)
   }
 
-  const shareWhatsApp = () => {
+  const shareWhatsApp = async () => {
     const pageUrl = window.location.href
     const text = customName
       ? `Check out "${customName}" from my advent calendar: ${pageUrl}`
       : `Check out this seal from my advent calendar: ${pageUrl}`
+
+    // Try the Web Share API with a file first (mobile)
+    if (cropped && navigator.canShare) {
+      const file = new File([cropped.blob], `${baseName}.jpg`, { type: 'image/jpeg' })
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], text, url: pageUrl })
+          return
+        } catch {
+          // user cancelled or not supported — fall through to wa.me
+        }
+      }
+    }
+
     window.open(
       `https://wa.me/?text=${encodeURIComponent(text)}`,
       '_blank',
@@ -47,17 +64,23 @@ export default function SharePage({ names, sealOrder }) {
 
   return (
     <Container py="xl" size="sm">
-      <Stack>
         <Title order={2}>
           {customName ? `Share ${customName}` : `Share your seal from day ${slot.day}`}
         </Title>
-        <Image src={resolvedImage} alt={`Seal ${slot.day}`} radius="md" />
-        <Text size="xs" c="dimmed" ta="center">{filename}</Text>
+      <Stack align="center">
+
+        <ImageCropper src={resolvedImage} onReady={setCropped} />
+
+        <Text size="xs" c="dimmed">
+          {cropped ? `${cropped.width}×${cropped.height} · ${cropped.mode}` : 'Loading…'}
+        </Text>
+
         <Group justify="center" mt="md">
-          <Button onClick={download}>Download image</Button>
+          <Button onClick={download} disabled={!cropped}>Download image</Button>
           <Button
             variant="outline"
             onClick={shareWhatsApp}
+            disabled={!cropped}
             style={{ backgroundColor: '#25D366', color: 'white', borderColor: '#25D366' }}
           >
             Share on WhatsApp
