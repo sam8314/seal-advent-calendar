@@ -3,6 +3,8 @@ import { useAuth } from './presenters/useAuth'
 import { useAdvent } from './presenters/useAdvent'
 import LoginScreen from './views/pages/LoginScreen'
 import CalendarGrid from './views/components/CalendarGrid'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import SharePage from './views/pages/SharePage'
 
 export default function App() {
   const { user, loading, login, signup, logout } = useAuth()
@@ -18,15 +20,24 @@ export default function App() {
         <Button variant="subtle" onClick={logout}>Sign out</Button>
       </Group>
 
-      <CalendarGrid
-        openedDays={openedDays}
-        starredDays={starredDays}
-        openedOn={openedOn}
-        names={names}
-        onOpenDay={openDay}
-        onToggleStar={toggleStar}
-        onSetName={setName}
-      />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <CalendarGrid
+              openedDays={openedDays}
+              starredDays={starredDays}
+              openedOn={openedOn}
+              names={names}
+              onOpenDay={openDay}
+              onToggleStar={toggleStar}
+              onSetName={setName}
+            />
+          }
+        />
+        <Route path="/share/:day" element={<SharePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </Container>
   )
 }
