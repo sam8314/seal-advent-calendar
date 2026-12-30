@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    appTitle: 'Seal Advent Calendar',
+    appTitle: 'Advent Calendar',
     navCalendar: 'Calendar',
     navStarred: 'Starred',
     signOut: 'Sign out',
@@ -20,8 +20,8 @@ export const translations = {
     blocked: 'Come back tomorrow',
     openedPrefix: 'Opened',
     day: 'Day',
-    starredSeals: 'Starred seals',
-    noStarred: 'No starred seals yet.',
+    starredSeals: 'Starred',
+    noStarred: 'No starred yet.',
     nameThisSeal: 'Name this seal',
     starred: '★ Starred',
     star: '☆ Star',
@@ -36,7 +36,7 @@ export const translations = {
     source: 'Source',
   },
   fr: {
-    appTitle: 'Calendrier de l’Avent des Phoques',
+    appTitle: 'Calendrier de l’Avent',
     navCalendar: 'Calendrier',
     navStarred: 'Favoris',
     signOut: 'Se déconnecter',
@@ -56,8 +56,8 @@ export const translations = {
     blocked: 'Revenez demain',
     openedPrefix: 'Ouvert le',
     day: 'Jour',
-    starredSeals: 'Phoques favoris',
-    noStarred: 'Aucun phoque favori pour le moment.',
+    starredSeals: 'Mes favoris',
+    noStarred: 'Aucun favori pour le moment.',
     nameThisSeal: 'Nommer ce phoque',
     starred: '★ Favori',
     star: '☆ Favori',
