@@ -19,35 +19,10 @@ export function doorStatus(day, today, openedDays, openedOn) {
   const openedToday = Object.values(openedOn ?? {}).includes(todayStr)
   if (openedToday) return 'blocked'
 
-  // First-time onboarding: if nothing has ever been opened,
-  // only day 1 is reachable (regardless of today's date).
-  if (openedDays.length === 0) {
-    return day === 1 ? 'openable' : 'locked'
-  }
+  const nextDay = openedDays.length + 1
+  if (day === nextDay) return 'openable'
 
-  return 'openable'
-}
-
-// All 24 seal image paths, in canonical order
-export const SEAL_IMAGES = Array.from({ length: 24 }, (_, i) => {
-  const n = String(i + 1).padStart(2, '0')
-  return `/assets/seals/seal-${n}.jpg`
-})
-
-export function shuffledImages() {
-  const arr = [...SEAL_IMAGES]
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[arr[i], arr[j]] = [arr[j], arr[i]]
-  }
-  return arr
-}
-
-// Resolve the image for a given day, given the user's saved permutation.
-// Falls back to the canonical image if no permutation exists yet.
-export function imageForDay(day, sealOrder) {
-  if (sealOrder?.[day - 1]) return sealOrder[day - 1]
-  return SEAL_IMAGES[day - 1]
+  return 'locked'
 }
 
 export function displayName(day, names, openedOn, t) {

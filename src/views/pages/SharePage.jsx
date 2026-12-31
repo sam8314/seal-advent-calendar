@@ -1,11 +1,11 @@
+import { Button, Container, Group, Stack, Text, Title } from '@mantine/core'
 import { useState } from 'react'
-import { Container, Button, Group, Stack, Title, Text } from '@mantine/core'
 import { useNavigate, useParams } from 'react-router-dom'
-import { SLOTS, imageForDay } from '../../assets/slots'
-import ImageCropper from '../components/ImageCropper'
+import { SLOTS } from '../../assets/slots'
 import { useT } from '../../i18n/LanguageContext'
+import ImageCropper from '../components/ImageCropper'
 
-export default function SharePage({ names, sealOrder }) {
+export default function SharePage({ names }) {
   const { day } = useParams()
   const navigate = useNavigate()
   const slot = SLOTS.find((s) => s.day === Number(day))
@@ -21,9 +21,8 @@ export default function SharePage({ names, sealOrder }) {
     )
   }
 
-  const resolvedImage = imageForDay(slot.day, sealOrder)
   const customName = names?.[slot.day]
-  const baseName = resolvedImage.split('/').pop().replace(/\.[^.]+$/, '')
+  const baseName = slot.image.split('/').pop().replace(/\.[^.]+$/, '')
 
   const download = () => {
     if (!cropped) return
@@ -69,7 +68,7 @@ export default function SharePage({ names, sealOrder }) {
           : t('shareDay', { day: slot.day })}
       </Title>
       <Stack align="center">
-        <ImageCropper src={resolvedImage} onReady={setCropped} />
+        <ImageCropper src={slot.image} onReady={setCropped} />
 
         <Text size="xs" c="dimmed">
           {cropped ? `${cropped.width}×${cropped.height} · ${cropped.mode}` : t('loading')}

@@ -1,5 +1,5 @@
 import { SimpleGrid, Title, Container } from '@mantine/core'
-import { SLOTS, imageForDay } from '../../assets/slots'
+import { SLOTS } from '../../assets/slots'
 import Door from './Door'
 import { useT } from '../../i18n/LanguageContext'
 
@@ -8,7 +8,6 @@ export default function CalendarGrid({
   starredDays,
   openedOn,
   names,
-  sealOrder,
   onOpenSlot,
 }) {
   const today = new Date().getDate()
@@ -16,22 +15,20 @@ export default function CalendarGrid({
 
   return (
     <Container py="xl">
+      <Title order={2} mb="md">{t('december')}</Title>
       <SimpleGrid cols={{ base: 3, sm: 4, md: 6 }}>
-        {SLOTS.map((slot) => {
-          const resolved = { ...slot, image: imageForDay(slot.day, sealOrder) }
-          return (
-            <Door
-              key={slot.day}
-              slot={resolved}
-              today={today}
-              openedDays={openedDays}
-              openedOn={openedOn}
-              names={names}
-              starredDays={starredDays}
-              onOpen={onOpenSlot}
-            />
-          )
-        })}
+        {SLOTS.map((slot) => (
+          <Door
+            key={slot.day}
+            slot={slot}
+            today={today}
+            openedDays={openedDays}
+            openedOn={openedOn}
+            names={names}
+            starredDays={starredDays}
+            onOpen={onOpenSlot}
+          />
+        ))}
       </SimpleGrid>
     </Container>
   )

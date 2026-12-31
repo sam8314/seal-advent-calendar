@@ -1,7 +1,7 @@
 import { Modal, Image, Button, Group, Text, Anchor, TextInput } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { SOURCES } from '../../assets/sources'
-import { displayName, localDateStr, imageForDay } from '../../assets/slots'
+import { displayName, localDateStr } from '../../assets/slots'
 import { useNavigate } from 'react-router-dom'
 import { useT } from '../../i18n/LanguageContext'
 
@@ -11,7 +11,6 @@ export default function SealModal({
   starredDays,
   openedOn,
   names,
-  sealOrder,
   onOpenDay,
   onToggleStar,
   onSetName,
@@ -20,9 +19,8 @@ export default function SealModal({
   const isOpened = openedDays.includes(slot.day)
   const isStarred = starredDays.includes(slot.day)
   const navigate = useNavigate()
-  const resolvedImage = imageForDay(slot.day, sealOrder)
-  const source = SOURCES[resolvedImage.split('/').pop()]
   const { t } = useT()
+  const source = SOURCES[slot.image.split('/').pop()]
 
   useEffect(() => {
     if (isOpened) return
@@ -38,7 +36,7 @@ export default function SealModal({
     setNameInput(names?.[slot.day] ?? '')
   }, [slot.day, names])
 
-  const currentName = displayName(slot.day, names, openedOn)
+  const currentName = displayName(slot.day, names, openedOn, t)
 
   const commitName = () => {
     const next = nameInput.trim().slice(0, 40)
@@ -52,12 +50,12 @@ export default function SealModal({
 
   return (
     <Modal opened onClose={onClose} title={currentName} size="md">
-      <Image src={resolvedImage} alt={`Seal ${slot.day}`} radius="md" />
+      <Image src={slot.image} alt={`Seal ${slot.day}`} radius="md" />
 
       {source && (
         <Text size="xs" c="dimmed" ta="center" mt="xs">
           {source.subtext}{' '}
-          <Anchor href={source.url} target="_blank" rel="noreferrer" size="xs">Source</Anchor>
+          <Anchor href={source.url} target="_blank" rel="noreferrer" size="xs">{t('source')}</Anchor>
         </Text>
       )}
 
